@@ -1,0 +1,168 @@
+{
+  "info": {
+    "_postman_id": "feedback-system-collection",
+    "name": "GCP Feedback Processing System",
+    "description": "Test collection for Google Cloud feedback-processing system with sentiment analysis and Slack integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Test 1 - Positive Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"john@example.com\",\n  \"message\": \"I really love this service. The experience was excellent and very helpful.\"\n}"
+        },
+        "url": {
+          "raw": "{{publisher_url}}",
+          "host": [
+            "{{publisher_url}}"
+          ]
+        },
+        "description": "Send positive feedback. Expected: Sentiment score > 0.25. Slack alert to #followup channel."
+      },
+      "response": []
+    },
+    {
+      "name": "Test 2 - Neutral Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"maria@example.com\",\n  \"message\": \"I used the service today and received a response.\"\n}"
+        },
+        "url": {
+          "raw": "{{publisher_url}}",
+          "host": [
+            "{{publisher_url}}"
+          ]
+        },
+        "description": "Send neutral feedback. Expected: Sentiment score between -0.25 and 0.25. No Slack alert."
+      },
+      "response": []
+    },
+    {
+      "name": "Test 3 - Negative Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"alex@example.com\",\n  \"message\": \"I am very disappointed. The support was slow and the product did not work.\"\n}"
+        },
+        "url": {
+          "raw": "{{publisher_url}}",
+          "host": [
+            "{{publisher_url}}"
+          ]
+        },
+        "description": "Send negative feedback. Expected: Sentiment score < -0.25. Slack alert to #support channel."
+      },
+      "response": []
+    },
+    {
+      "name": "Test 4 - Missing user_id (Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Test message without user_id\"\n}"
+        },
+        "url": {
+          "raw": "{{publisher_url}}",
+          "host": [
+            "{{publisher_url}}"
+          ]
+        },
+        "description": "Test error handling. Expected: 400 error with 'user_id and message are required' message."
+      },
+      "response": []
+    },
+    {
+      "name": "Test 5 - Missing message (Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"john@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{publisher_url}}",
+          "host": [
+            "{{publisher_url}}"
+          ]
+        },
+        "description": "Test error handling. Expected: 400 error with 'user_id and message are required' message."
+      },
+      "response": []
+    },
+    {
+      "name": "Test 6 - Empty message (Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"john@example.com\",\n  \"message\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{publisher_url}}",
+          "host": [
+            "{{publisher_url}}"
+          ]
+        },
+        "description": "Test error handling for empty message. Expected: 400 error with 'user_id and message cannot be empty' message."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "publisher_url",
+      "value": "https://YOUR-REGION-YOUR-PROJECT-ID.cloudfunctions.net/publish-feedback",
+      "type": "string",
+      "description": "Replace with your actual publisher function URL from deployment"
+    }
+  ]
+}
